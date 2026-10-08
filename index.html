@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter for Gauri &bull; The Four Keepsakes</title>
+
+  <!-- Google Fonts: Romantic Handwriting, Classical Serif & Minimal UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hunt.css">
+</head>
+<body>
+
+  <!-- Full-Screen Vellum Paper Texture Canvas -->
+  <div class="vellum-canvas"></div>
+  <div class="paper-grain-overlay"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- Opening Ethereal Veil (Handles Autoplay seamlessly) -->
+  <div class="opening-overlay" id="openingOverlay">
+    <div class="opening-card">
+      <svg class="opening-heart-icon" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <span class="opening-subtitle">An Eternal Love Letter</span>
+      <h1 class="opening-title">For Gauri</h1>
+      <p class="opening-prompt" id="btnStart">Touch anywhere to listen & read</p>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Frosted-Glass Pill Audio Player -->
+  <header class="player-wrapper">
+    <div class="frosted-pill-player" role="region" aria-label="Audio Player">
+      <!-- Play / Pause Button -->
+      <button class="btn-play-pause" id="btnPlayPause" aria-label="Play or Pause">
+        <svg id="playIcon" viewBox="0 0 24 24">
+          <polygon points="6,4 20,12 6,20"/>
+        </svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" style="display: none;">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+      </button>
+
+      <!-- Track Information -->
+      <div class="track-meta">
+        <span class="track-title" id="trackTitle">Apocalypse</span>
+        <span class="track-artist" id="trackArtist">Cigarettes After Sex</span>
+      </div>
+
+      <!-- Timeline & Scrub Bar -->
+      <div class="timeline-container">
+        <span class="time-display" id="currentTimeDisplay">00:00</span>
+        <div class="scrub-bar" id="scrubBar">
+          <div class="scrub-progress" id="scrubProgress"></div>
+        </div>
+        <span class="time-display" id="totalTimeDisplay">04:50</span>
+      </div>
+
+      <!-- Action & Utility Controls -->
+      <div class="player-actions">
+        <button class="icon-btn" id="muteBtn" aria-label="Toggle Mute">
+          <svg id="muteIcon" viewBox="0 0 24 24" stroke-width="1.8">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="none"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="unmuteIcon" viewBox="0 0 24 24" stroke-width="1.8" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="none"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport Container -->
+  <main class="letter-viewport">
+    <div style="width: 100%; max-width: 860px;">
+      
+      <!-- Minimalist Navigation Tabs -->
+      <div class="mode-switcher-container">
+        <nav class="mode-switcher-bar" aria-label="Experience switcher">
+          <button class="mode-tab active" id="tabLetter" onclick="switchView('letter')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>The Love Letter</span>
+          </button>
+          <button class="mode-tab" id="tabHunt" onclick="switchView('hunt')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span>Treasure Hunt (Oct 8&ndash;11)</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- VIEW 1: Full-Screen Love Letter -->
+      <article class="letter-content view-section" id="letterView" style="margin: 0 auto;">
+        <header class="letter-header">
+          <div class="letter-date">To the Love of My Life &mdash; An Infinite Vow</div>
+          <div class="letter-greeting">My Dearest Gauri,</div>
+        </header>
+
+        <!-- Dynamic Synced Words Container -->
+        <section class="letter-body" id="letterBody">
+          <!-- Words are rendered and synced in real-time by letter.js -->
+        </section>
+      </article>
+
+      <!-- VIEW 2: The Treasure Hunt (October 8th - 11th) -->
+      <section class="hunt-wrapper view-section view-hidden" id="huntView">
+        <div class="hunt-header">
+          <span class="hunt-subtitle">An Eternal Quest &bull; October 8 &ndash; 11</span>
+          <h1 class="hunt-title">The Four Keepsakes</h1>
+          <p class="hunt-desc">Four days, four gifts, and a love that outshines every star in the sky.</p>
+        </div>
+
+        <!-- Grid of Days 8th through 11th -->
+        <div class="timeline-grid" id="timelineGrid">
+          <!-- Rendered dynamically by js/hunt.js -->
+        </div>
+
+        <!-- Mode Preview Bar (Hidden in production; enabled with ?preview=true) -->
+        <aside class="preview-toggle-bar" style="display: none; position: relative; bottom: auto; right: auto; margin: 30px auto 10px auto; width: fit-content;"></aside>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Corner Dock (View Switching, Replay & Preferences) -->
+  <aside class="bottom-dock">
+    <button class="dock-btn" id="btnDockSwitch" title="Switch between Letter & Treasure Hunt" onclick="toggleViews()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+      </svg>
+      <span id="dockSwitchText">Treasure Hunt</span>
+    </button>
+    <button class="dock-btn" id="btnDockReveal" title="Toggle full letter view" onclick="window.letterEngine.isFullLetterRevealed ? window.letterEngine.enableSyncMode() : window.letterEngine.revealAll()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span id="dockRevealText">Show Letter</span>
+    </button>
+    <button class="dock-btn" id="btnReplay" title="Replay from the start">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="1 4 1 10 7 10"/>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+      </svg>
+      <span>Replay</span>
+    </button>
+    <button class="dock-btn" id="btnSettings" title="Customization & Song Options">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Options</span>
+    </button>
+  </aside>
+
+  <!-- Preferences & Customizer Drawer -->
+  <div class="settings-drawer" id="settingsDrawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Letter Preferences</h2>
+        <button class="drawer-close" id="btnCloseDrawer">&times;</button>
+      </div>
+
+      <!-- Treasure Hunt Link -->
+      <div class="drawer-section">
+        <span class="drawer-label">Next Chapter</span>
+        <button class="action-pill" style="width: 100%; text-align: center;" onclick="switchView('hunt'); document.getElementById('settingsDrawer').classList.remove('open');">
+          Open The Treasure Hunt (Oct 8 &ndash; 11) &rarr;
+        </button>
+      </div>
+
+      <!-- Reading Mode Option -->
+      <div class="drawer-section">
+        <span class="drawer-label">Reading Mode</span>
+        <div class="drawer-buttons">
+          <button class="action-pill active" id="btnSyncMode" onclick="window.letterEngine.enableSyncMode()">
+            Sync With Music
+          </button>
+          <button class="action-pill" id="btnRevealAll" onclick="window.letterEngine.revealAll()">
+            Show Entire Letter
+          </button>
+        </div>
+      </div>
+
+      <!-- Handwriting Font Style -->
+      <div class="drawer-section">
+        <span class="drawer-label">Handwriting Script</span>
+        <div class="drawer-buttons">
+          <button class="action-pill active font-choice" data-font="'Caveat', cursive">Delicate Script</button>
+          <button class="action-pill font-choice" data-font="'Marck Script', cursive">Poetic Cursive</button>
+          <button class="action-pill font-choice" data-font="'Cormorant Garamond', serif">Classic Serif</button>
+        </div>
+      </div>
+
+      <!-- Custom Song Upload -->
+      <div class="drawer-section">
+        <span class="drawer-label">Change Audio Track</span>
+        <input type="file" id="audioFileInput" accept="audio/*" style="display: none;">
+        <button class="action-pill" onclick="document.getElementById('audioFileInput').click()">
+          Upload Another Song (.mp3, .wav)
+        </button>
+      </div>
+
+      <!-- Flow Controls -->
+      <div class="drawer-section">
+        <span class="drawer-label">Letter Flow</span>
+        <div class="drawer-buttons">
+          <button class="action-pill" onclick="window.letterEngine.replay()">Play From Start</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gift Reveal Modal Dialog -->
+  <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">&times;</button>
+      <span class="modal-date-tag" id="modalDateTag">Chapter I</span>
+      <h2 class="modal-title" id="modalTitle">Gift Title</h2>
+      <div class="modal-body" id="modalQuote">"Quote"</div>
+      
+      <div class="modal-gift-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c29b62" stroke-width="1.5">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <p class="placeholder-note" id="modalDetails">Gift details will appear here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/hunt.js"></script>
+
+  <!-- Seamless View Switcher Script -->
+  <script>
+    let currentActiveView = 'letter';
+
+    function switchView(viewName) {
+      currentActiveView = viewName;
+      const letterView = document.getElementById('letterView');
+      const huntView = document.getElementById('huntView');
+      const tabLetter = document.getElementById('tabLetter');
+      const tabHunt = document.getElementById('tabHunt');
+      const dockSwitchText = document.getElementById('dockSwitchText');
+
+      if (viewName === 'hunt') {
+        if (letterView) letterView.classList.add('view-hidden');
+        if (huntView) huntView.classList.remove('view-hidden');
+        if (tabLetter) tabLetter.classList.remove('active');
+        if (tabHunt) tabHunt.classList.add('active');
+        if (dockSwitchText) dockSwitchText.textContent = 'The Letter';
+        window.location.hash = 'hunt';
+
+        // Re-render hunt cards to ensure timers and state are fresh
+        if (window.huntManager) {
+          window.huntManager.renderCards();
+        }
+      } else {
+        if (letterView) letterView.classList.remove('view-hidden');
+        if (huntView) huntView.classList.add('view-hidden');
+        if (tabLetter) tabLetter.classList.add('active');
+        if (tabHunt) tabHunt.classList.remove('active');
+        if (dockSwitchText) dockSwitchText.textContent = 'Treasure Hunt';
+        window.location.hash = 'letter';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleViews() {
+      if (currentActiveView === 'letter') {
+        switchView('hunt');
+      } else {
+        switchView('letter');
+      }
+    }
+
+    // Check hash on initial load
+    window.addEventListener('load', () => {
+      if (window.location.hash === '#hunt') {
+        switchView('hunt');
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#hunt') {
+        switchView('hunt');
+      } else if (window.location.hash === '#letter') {
+        switchView('letter');
+      }
+    });
+  </script>
+</body>
+</html>

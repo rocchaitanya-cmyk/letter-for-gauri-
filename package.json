@@ -1,0 +1,17 @@
+{
+  "name": "letter-for-gauri",
+  "version": "1.0.0",
+  "description": "An intimate, romantic love letter website and 4-day keepsake treasure hunt for Gauri",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "love-letter",
+    "cigarettes-after-sex",
+    "treasure-hunt",
+    "romantic-web"
+  ],
+  "author": "Partho P Chowdhury",
+  "license": "MIT"
+}

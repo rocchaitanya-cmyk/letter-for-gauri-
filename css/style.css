@@ -1,0 +1,632 @@
+/* ==========================================================================
+   ETHEREAL VELLUM LETTER FOR GAURI - STYLING
+   Aesthetic: Minimal White Vellum Paper with Soft Graphite Grey Typography
+   ========================================================================== */
+
+:root {
+  --paper-bg: #fafafa;
+  --paper-grain: #f4f4f2;
+  --ink-primary: #3f444a;       /* Refined soft graphite grey */
+  --ink-secondary: #6c727a;     /* Whisper grey for accents */
+  --ink-faint: #9ea5ad;         /* Muted slate for meta/time */
+  --ink-glow: rgba(63, 68, 74, 0.08);
+  --pill-bg: rgba(255, 255, 255, 0.78);
+  --pill-border: rgba(0, 0, 0, 0.07);
+  --pill-shadow: 0 16px 38px rgba(0, 0, 0, 0.035), 0 4px 12px rgba(0, 0, 0, 0.02);
+  --font-letter: 'Caveat', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   MODE SWITCHER TABS & VIEW SECTIONS
+   -------------------------------------------------------------------------- */
+.mode-switcher-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 20;
+}
+
+.mode-switcher-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--pill-border);
+  padding: 5px;
+  border-radius: 9999px;
+  box-shadow: var(--pill-shadow);
+}
+
+.mode-tab {
+  background: none;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mode-tab:hover {
+  color: var(--ink-primary);
+}
+
+.mode-tab.active {
+  background: var(--ink-primary);
+  color: #ffffff;
+}
+
+.view-section {
+  display: block;
+  width: 100%;
+}
+
+.view-section.view-hidden {
+  display: none !important;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-letter);
+  overflow-x: hidden;
+  position: relative;
+  selection-background-color: #e5e7eb;
+}
+
+/* --------------------------------------------------------------------------
+   PROCEDURAL VELLUM PAPER TEXTURE & LIGHT DIFFUSION
+   -------------------------------------------------------------------------- */
+.vellum-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(248, 248, 246, 0.8) 70%, rgba(240, 240, 236, 0.7) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.003) 0px, rgba(0,0,0,0.003) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.003) 0px, rgba(0,0,0,0.003) 1px, transparent 1px, transparent 4px);
+}
+
+/* Subtle organic paper grain overlay */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* Subtle corner vignettes */
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.02), inset 0 0 200px rgba(220, 218, 210, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   FLOATING FROSTED-GLASS PILL AUDIO PLAYER
+   -------------------------------------------------------------------------- */
+.player-wrapper {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 100;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.frosted-pill-player {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--pill-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--pill-border);
+  border-radius: 9999px;
+  padding: 10px 22px;
+  box-shadow: var(--pill-shadow);
+  transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease;
+  max-width: 90vw;
+}
+
+.frosted-pill-player:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.05), 0 6px 14px rgba(0, 0, 0, 0.025);
+}
+
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+}
+
+.track-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  letter-spacing: 0.02em;
+}
+
+.track-artist {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  letter-spacing: 0.03em;
+}
+
+/* Play / Pause Toggle Button */
+.btn-play-pause {
+  background: rgba(63, 68, 74, 0.06);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-play-pause:hover {
+  background: rgba(63, 68, 74, 0.12);
+  transform: scale(1.05);
+}
+
+.btn-play-pause svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* Timeline & Scrubbing */
+.timeline-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.time-display {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.scrub-bar {
+  position: relative;
+  width: 140px;
+  height: 4px;
+  background: rgba(63, 68, 74, 0.1);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.scrub-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--ink-primary);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.scrub-bar:hover .scrub-progress::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  background: var(--ink-primary);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* Volume & Utility Buttons */
+.player-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s;
+}
+
+.icon-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(63, 68, 74, 0.05);
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* --------------------------------------------------------------------------
+   LETTER WRAPPER & TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.letter-viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 130px 24px 140px 24px;
+}
+
+.letter-content {
+  max-width: 740px;
+  width: 100%;
+  position: relative;
+}
+
+.letter-header {
+  margin-bottom: 32px;
+  opacity: 0.85;
+}
+
+.letter-date {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.letter-greeting {
+  font-family: var(--font-letter);
+  font-size: clamp(34px, 5vw, 44px);
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-top: 10px;
+  line-height: 1.2;
+}
+
+.letter-body {
+  font-family: var(--font-letter);
+  font-size: clamp(24px, 3.6vw, 31px);
+  line-height: 1.85;
+  color: var(--ink-primary);
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
+}
+
+.letter-paragraph {
+  margin-bottom: 30px;
+  display: block;
+}
+
+/* Word Fade-In & Ink Appearance */
+.typed-word {
+  display: inline;
+  opacity: 0;
+  animation: inkBloom 0.45s ease-out forwards;
+}
+
+@keyframes inkBloom {
+  0% {
+    opacity: 0;
+    filter: blur(1.5px);
+    transform: translateY(1px);
+  }
+  60% {
+    opacity: 0.85;
+    filter: blur(0.3px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+/* Ink Blinking Cursor */
+.ink-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: var(--ink-primary);
+  vertical-align: -0.15em;
+  margin-left: 2px;
+  border-radius: 1px;
+  opacity: 0.7;
+  animation: cursorBlink 0.9s infinite ease-in-out;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.1; }
+}
+
+.ink-cursor.hidden {
+  display: none;
+}
+
+/* Final Sign-off Line */
+.final-declaration {
+  display: inline-block;
+  font-size: 1.12em;
+  font-weight: 600;
+  color: #2b2f33;
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   ETHEREAL OPENING OVERLAY (Tender Touch-to-Open Screen)
+   -------------------------------------------------------------------------- */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(250, 250, 250, 0.98);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.2s;
+  padding: 24px;
+}
+
+.opening-overlay.dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.opening-subtitle {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--ink-secondary);
+}
+
+.opening-title {
+  font-family: var(--font-letter);
+  font-size: clamp(42px, 7vw, 62px);
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.opening-prompt {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  margin-top: 10px;
+  animation: pulseGentle 2.6s infinite ease-in-out;
+}
+
+@keyframes pulseGentle {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.02); }
+}
+
+.opening-heart-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ink-secondary);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+   BOTTOM CONTROLS & SETTINGS DRAWER
+   -------------------------------------------------------------------------- */
+.bottom-dock {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dock-btn {
+  background: var(--pill-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--pill-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  color: var(--ink-secondary);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dock-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+}
+
+/* Modal Drawer for Options */
+.settings-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  padding: 20px;
+}
+
+.settings-drawer.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-panel {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--font-sans);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.drawer-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-pill {
+  flex: 1;
+  background: rgba(63, 68, 74, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.action-pill:hover, .action-pill.active {
+  background: var(--ink-primary);
+  color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .player-wrapper {
+    top: 14px;
+    padding: 0 10px;
+  }
+  .frosted-pill-player {
+    gap: 10px;
+    padding: 8px 16px;
+  }
+  .track-meta {
+    min-width: 110px;
+  }
+  .scrub-bar {
+    width: 80px;
+  }
+  .letter-viewport {
+    padding: 100px 18px 110px 18px;
+  }
+}
