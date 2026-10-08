@@ -58,7 +58,7 @@ To preview or test all phases at any time:
    git add .
    git commit -m "Love letter and keepsake treasure hunt for Gauri"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/letter-for-gauri.git
+   git remote add origin https://github.com/rocchaitanya-cmyk/letter-for-gauri.git
    git push -u origin main
    ```
 2. Go to [Vercel Dashboard](https://vercel.com/new).
