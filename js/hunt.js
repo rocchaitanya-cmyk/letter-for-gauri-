@@ -10,9 +10,9 @@ const HUNT_DAYS = [
   {
     id: 'day-1',
     dayNumber: 'Day 01',
-    dateTitle: 'October 8th',
-    unlockDate: new Date('2026-10-08T00:00:00+05:30'),
-    findingEndDate: new Date('2026-10-09T00:00:00+05:30'), // +24 hours
+    dateTitle: 'October 9th',
+    unlockDate: new Date('2026-10-09T00:00:00+05:30'),
+    findingEndDate: new Date('2026-10-10T00:00:00+05:30'), // +24 hours
     title: 'The Bittersweet Prelude',
     riddle: `Born from roasted beans of gold,
 A rich temptation, dark and bold.
@@ -29,9 +29,9 @@ What decadent treasure begins Day One today?`,
   {
     id: 'day-2',
     dayNumber: 'Day 02',
-    dateTitle: 'October 9th',
-    unlockDate: new Date('2026-10-09T00:00:00+05:30'),
-    findingEndDate: new Date('2026-10-10T00:00:00+05:30'),
+    dateTitle: 'October 10th',
+    unlockDate: new Date('2026-10-10T00:00:00+05:30'),
+    findingEndDate: new Date('2026-10-11T00:00:00+05:30'),
     title: 'The Midnight Keeper',
     riddle: `Black and white with a cozy red scarf,
 I’ll chase away darkness and make you laugh.
@@ -48,9 +48,9 @@ Who is your cuddly keeper of light?`,
   {
     id: 'day-3',
     dayNumber: 'Day 03',
-    dateTitle: 'October 10th',
-    unlockDate: new Date('2026-10-10T00:00:00+05:30'),
-    findingEndDate: new Date('2026-10-11T00:00:00+05:30'),
+    dateTitle: 'October 11th',
+    unlockDate: new Date('2026-10-11T00:00:00+05:30'),
+    findingEndDate: new Date('2026-10-12T00:00:00+05:30'),
     title: 'The Everlasting Bloom',
     riddle: `Real petals wither and drift to the ground,
 Yet in our garden, forever is found.
@@ -67,9 +67,9 @@ What eternal bouquet keeps our memories together?`,
   {
     id: 'day-4',
     dayNumber: 'Day 04',
-    dateTitle: 'October 11th',
-    unlockDate: new Date('2026-10-11T00:00:00+05:30'),
-    findingEndDate: new Date('2026-10-12T00:00:00+05:30'),
+    dateTitle: 'October 12th',
+    unlockDate: new Date('2026-10-12T00:00:00+05:30'),
+    findingEndDate: new Date('2026-10-13T00:00:00+05:30'),
     title: 'The Golden Symphony',
     riddle: `Dressed in a box of shimmering gold,
 A crunchy hazelnut secret to hold.

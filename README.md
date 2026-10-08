@@ -14,7 +14,7 @@ An intimate, minimalist digital love letter and 4-day keepsake treasure hunt cre
    - Options drawer featuring reading styles, script font choices, and "Show Entire Letter" mode.
 
 2. **The 4-Day Keepsake Quest (`/hunt` or `/hunt.html`)**
-   - Spans October 8th through October 11th, 2026.
+   - Spans October 9th through October 12th, 2026.
    - **Phase 1: Locked (Before Unlock Date)**:
      - Real-time countdown ticking down to midnight of each day.
    - **Phase 2: 24-Hour Gift Finding (Starts at Midnight)**:
@@ -27,10 +27,10 @@ An intimate, minimalist digital love letter and 4-day keepsake treasure hunt cre
      - Accompanied by a personalized love note explaining the emotional significance of the gift.
 
 3. **Curated Keepsakes**:
-   - **Day 01 (Oct 8)**: *Cadbury Bournville Assorted Collection Dark Chocolate* (`images/day1_bournville.jpg`)
-   - **Day 02 (Oct 9)**: *Panda Night Decorative Lamp with Gesture Control* (`images/day2_panda.jpg`)
-   - **Day 03 (Oct 10)**: *Gift Aura Daisy Blossom Crochet Bouquet* (`images/day3_crochet.jpg`)
-   - **Day 04 (Oct 11)**: *Ferrero Rocher Moments Gift Pack* (`images/day4_ferrero.jpg`)
+   - **Day 01 (Oct 9)**: *Cadbury Bournville Assorted Collection Dark Chocolate* (`images/day1_bournville.jpg`)
+   - **Day 02 (Oct 10)**: *Panda Night Decorative Lamp with Gesture Control* (`images/day2_panda.jpg`)
+   - **Day 03 (Oct 11)**: *Gift Aura Daisy Blossom Crochet Bouquet* (`images/day3_crochet.jpg`)
+   - **Day 04 (Oct 12)**: *Ferrero Rocher Moments Gift Pack* (`images/day4_ferrero.jpg`)
 
 ---
 
