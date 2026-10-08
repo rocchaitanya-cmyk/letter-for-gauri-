@@ -21,7 +21,7 @@ Fifty percent darkness makes me complete.
 Melt me slowly, let the cocoa play—
 What decadent treasure begins Day One today?`,
     hint: 'Think of rich, premium dark cocoa... not plain dairy milk, but something intense.',
-    acceptedKeywords: ['bournville', 'dark chocolate', 'chocolate', 'cadbury', 'bournville dark chocolate'],
+    acceptedKeywords: ['dark chocolate', 'dark chocolates', 'bournville', 'chocolate', 'chocolates', 'cadbury', 'bournville dark chocolate'],
     image: 'images/day1_bournville.jpg',
     productName: 'Cadbury Bournville Assorted Collection Dark Chocolate Gift Pack (50% Dark, 228g)',
     loveNote: 'Because "love" was taught to me by you, and every sweet moment deserves an intense, rich celebration. Savor every bite, my love.'
@@ -40,7 +40,7 @@ Watching over your sleep while cool breezes blow.
 Cute as a bear, awake through the night—
 Who is your cuddly keeper of light?`,
     hint: 'It wears a cozy scarf, is USB rechargeable with gesture control, and glows beside your bed.',
-    acceptedKeywords: ['panda', 'panda lamp', 'lamp', 'night lamp', 'panda night lamp', 'light', 'teddy'],
+    acceptedKeywords: ['night lamo', 'night lamp', 'night light', 'lamp', 'lamps', 'panda lamp', 'panda night lamp', 'panda', 'light', 'teddy'],
     image: 'images/day2_panda.jpg',
     productName: 'Panda Night Decorative Lamp (USB Rechargeable with Gesture Control)',
     loveNote: 'I know the distance creates darkness and doubts sometimes... but whenever you look at this little glowing panda at night, remember that my love is right beside you, watching over you always.'
@@ -59,7 +59,7 @@ Pastel daisy blossoms brighten your space.
 Through sunny days and stormy weather—
 What eternal bouquet keeps our memories together?`,
     hint: 'Real flowers fade in a week, but these flowers are hand-knit with wool and will never wilt.',
-    acceptedKeywords: ['crochet', 'crochet flowers', 'flower bouquet', 'daisy', 'flowers', 'bouquet', 'knitted flowers'],
+    acceptedKeywords: ['crotchet flowers', 'crotchet flower', 'crotchet', 'crochet flowers', 'crochet flower', 'crochet', 'flower bouquet', 'daisy', 'daisies', 'flowers', 'flower', 'bouquet', 'knitted flowers'],
     image: 'images/day3_crochet.jpg',
     productName: 'Gift Aura Daisy Blossom Crochet Flower Bouquet (Handmade Wool)',
     loveNote: 'Real flowers wither in a few days, but my promises to cherish and love you are eternal. These daisies will never fade, just like us.'
@@ -78,7 +78,7 @@ To celebrate every moment, shining and bright.
 In chasing the big things, don't miss the small—
 What golden treasure concludes it all?`,
     hint: 'A golden box with 16 crispy hazelnut praline bites... perfect for celebrating "Moments".',
-    acceptedKeywords: ['ferrero', 'ferrero rocher', 'moments', 'ferrero moments', 'hazelnut', 'chocolate'],
+    acceptedKeywords: ['ferrero rocher', 'ferrero', 'rocher', 'moments', 'ferrero moments', 'hazelnut', 'hazelnuts', 'chocolate'],
     image: 'images/day4_ferrero.jpg',
     productName: 'Ferrero Rocher Moments Chocolate Gift Pack (16 Pieces, 89.6g)',
     loveNote: 'You taught me that in chasing the big moments, we must never miss the small ones. Here is to every sweet, crunchy, beautiful moment we have shared and the countless ones ahead. I love you, Gauri.'
